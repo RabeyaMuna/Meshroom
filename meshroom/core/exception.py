@@ -1,5 +1,9 @@
-#!/usr/bin/env python
 # coding:utf-8
+"""
+Module defining exceptions for Meshroom.
+"""
+
+from meshroom.core.typing import PathLike
 
 
 class MeshroomException(Exception):
@@ -10,6 +14,21 @@ class MeshroomException(Exception):
 class GraphException(MeshroomException):
     """ Base class for Graph exceptions """
     pass
+
+
+class GraphCompatibilityError(GraphException):
+    """
+    Raised when node compatibility issues occurs when loading a graph.
+    
+    Args:
+        filepath: The path to the file that caused the error.
+        issues: A dictionnary of node names and their respective compatibility issues.
+    """
+    def __init__(self, filepath: PathLike, issues: dict[str, str]) -> None:
+        self.filepath = filepath
+        self.issues = issues
+        msg = f"Compatibility issues found when loading {self.filepath}: {self.issues}"
+        super().__init__(msg)
 
 
 class UnknownNodeTypeError(GraphException):
